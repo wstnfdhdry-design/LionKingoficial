@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Anuncio Estelar - Movimiento Suave</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: #030305; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden; 
+        }
+
+        .container {
+            position: relative;
+            background-color: #0a0a10; 
+            border-radius: 15px;
+            width: 500px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            overflow: hidden; 
+            font-family: 'Russo One', sans-serif;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Capa exclusiva para las estrellas (dentro del contenedor) */
+        .stars-inside-box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            /* Combinamos dos animaciones: parpadeo (twinkle) y movimiento (driftRight) */
+            animation: twinkle var(--twinkle-duration) infinite ease-in-out alternate, 
+                       driftRight 20s linear infinite; /* Movimiento de 20s hacia la derecha */
+            opacity: 0;
+            /* Iniciamos la estrella fuera de la vista por la izquierda para que entre */
+            left: -10px; 
+        }
+
+        /* Animación de parpadeo */
+        @keyframes twinkle {
+            0% { transform: scale(0.8); opacity: 0.3; }
+            100% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* Animación de movimiento suave hacia la derecha */
+        @keyframes driftRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(520px); } /* Cruzamos todo el ancho (500px + margen) */
+        }
+
+        /* Capa del texto (encima de las estrellas) */
+        .slide-layer {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 6s linear infinite;
+            opacity: 0;
+        }
+
+        .text { 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            color: #00f3ff;
+            text-shadow: 0 0 5px #00f3ff, 0 0 15px rgba(0, 243, 255, 0.8), 0 0 30px rgba(0, 243, 255, 0.4);
+        }
+        
+        .text-freefire { font-size: 2.5rem; }
+        .text-lion { font-size: 2.1rem; }
+        
+        .slide:nth-child(1) { animation-delay: 0s; }
+        .slide:nth-child(2) { animation-delay: 3s; }
+
+        /* Animación de deslizamiento del texto hacia arriba */
+        @keyframes slideUp {
+            0% { transform: translateY(100%); opacity: 0; }
+            5% { transform: translateY(0%); opacity: 1; }
+            45% { transform: translateY(0%); opacity: 1; }
+            50% { transform: translateY(-100%); opacity: 0; }
+            55% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="stars-inside-box" id="stars-container"></div>
+
+        <div class="slide-layer">
+            <div class="slide"><h1 class="text text-freefire">FREE FIRE</h1></div>
+            <div class="slide"><h1 class="text text-lion">LIONKINGOFFICIAL</h1></div>
+        </div>
+    </div>
+
+    <script>
+        const starsContainer = document.getElementById('stars-container');
+        const numStars = 70; // Aumentamos un poco para llenar el movimiento
+
+        for (let i = 0; i < numStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            // Posición vertical aleatoria (top)
+            star.style.top = Math.random() * 100 + '%';
+            
+            // Retraso de inicio aleatorio para que no empiecen todas en el mismo punto de la pantalla
+            star.style.animationDelay = Math.random() * -20 + 's'; // Valores negativos para que ya estén en movimiento al cargar
+            
+            // Duración de parpadeo aleatoria
+            const twinkleDuration = Math.random() * 1.5 + 0.5;
+            star.style.setProperty('--twinkle-duration', twinkleDuration + 's');
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 2 + 0.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
